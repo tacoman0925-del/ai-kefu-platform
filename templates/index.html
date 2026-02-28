@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 客服平台 - 智能连接每一位客户</title>
+    <meta name="description" content="AI客服平台，通过智能知识库和大模型技术提供高效客户服务">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <!-- ==================== 登录页 ==================== -->
+    <div id="page-login" class="page active">
+        <nav class="login-nav">
+            <div class="login-nav-logo">
+                <div class="logo-icon"><i class="ri-brain-line"></i></div>
+                <span>AI客服平台</span>
+            </div>
+            <div class="login-nav-links">
+                <a href="#">首页</a>
+                <a href="#">产品特性</a>
+                <a href="#">定价</a>
+                <a href="#">帮助中心</a>
+                <button class="btn-primary-sm" onclick="document.getElementById('login-username').focus()">立即咨询</button>
+            </div>
+        </nav>
+
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-illustration">
+                    <div class="robot-icon">
+                        <i class="ri-robot-2-line"></i>
+                    </div>
+                </div>
+                <h2 class="login-tagline">智能连接每一位客户</h2>
+                <p class="login-desc">高效管理您的知识库，通过AI技术为您的客户提供秒级响应，全面提升客户服务体验。</p>
+                <div class="login-stats">
+                    <div class="avatar-group">
+                        <div class="avatar" style="background:#64748b"></div>
+                        <div class="avatar" style="background:#475569"></div>
+                        <div class="avatar" style="background:#94a3b8"></div>
+                    </div>
+                    <span><strong>500+</strong> 企业已加入</span>
+                </div>
+            </div>
+            <div class="login-right">
+                <div class="login-form-wrapper">
+                    <h1>欢迎回来</h1>
+                    <p class="login-subtitle">请登录您的管理后台</p>
+
+                    <div id="login-error" class="form-error" style="display:none"></div>
+                    <div id="login-success" class="form-success" style="display:none"></div>
+
+                    <form id="login-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <div class="input-wrapper">
+                                <i class="ri-user-line"></i>
+                                <input type="text" id="login-username" placeholder="请输入您的用户名" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                密码
+                                <a href="#" class="forgot-link">忘记密码？</a>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="ri-lock-line"></i>
+                                <input type="password" id="login-password" placeholder="请输入您的密码" required>
+                                <button type="button" class="toggle-pwd"
+                                    onclick="togglePassword('login-password', this)">
+                                    <i class="ri-eye-off-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me"> <span>记住我</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-login" id="btn-login" onclick="handleLogin()">
+                            登录 <i class="ri-login-box-line"></i>
+                        </button>
+                    </form>
+
+                    <div class="divider"><span>或</span></div>
+
+                    <button class="btn-register" onclick="handleRegister()">注册新账户</button>
+
+                    <div class="quick-login">
+                        <span>快捷登录</span>
+                        <div class="quick-icons">
+                            <button><i class="ri-wechat-fill"></i></button>
+                            <button><i class="ri-qq-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="login-footer">
+            © 2024 AI客服平台. 保留所有权利。
+        </footer>
+    </div>
+
+    <!-- ==================== 主应用页 ==================== -->
+    <div id="page-app" class="page" style="display:none">
+        <!-- 顶部 Tab 切换 -->
+        <div class="app-header">
+            <div class="app-header-left">
+                <div class="logo-icon-sm"><i class="ri-robot-2-line"></i></div>
+                <span class="app-title">AI 客服平台</span>
+            </div>
+            <div class="app-tabs">
+                <button class="app-tab active" data-tab="admin" onclick="switchTab('admin')">
+                    <i class="ri-settings-3-line"></i> 后台管理
+                </button>
+                <button class="app-tab" data-tab="chat" onclick="switchTab('chat')">
+                    <i class="ri-chat-smile-2-line"></i> 用户对话
+                </button>
+            </div>
+            <div class="app-header-right">
+                <div class="header-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="搜索..." id="global-search">
+                </div>
+                <button class="header-bell"><i class="ri-notification-3-line"></i></button>
+                <div class="header-user" id="header-user-info">
+                    <div class="header-avatar"><i class="ri-user-line"></i></div>
+                    <span id="header-username">用户</span>
+                    <button class="btn-logout" onclick="handleLogout()" title="退出登录"><i
+                            class="ri-logout-box-r-line"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 后台管理端 ==================== -->
+        <div id="tab-admin" class="tab-content active">
+            <div class="admin-layout">
+                <!-- 左侧导航 -->
+                <aside class="admin-sidebar">
+                    <div class="sidebar-header">
+                        <div class="sidebar-logo">
+                            <div class="sidebar-logo-icon"><i class="ri-robot-2-line"></i></div>
+                            <div>
+                                <div class="sidebar-title">AI 客服平台</div>
+                                <div class="sidebar-subtitle">管理后台</div>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <a class="sidebar-link active" data-section="kb" onclick="switchAdminSection('kb')">
+                            <i class="ri-book-2-line"></i> 知识库
+                        </a>
+                        <a class="sidebar-link" data-section="docs" onclick="switchAdminSection('docs')">
+                            <i class="ri-file-text-line"></i> 文档管理
+                        </a>
+                        <a class="sidebar-link" data-section="history" onclick="switchAdminSection('history')">
+                            <i class="ri-chat-history-line"></i> 对话历史
+                        </a>
+                        <a class="sidebar-link" data-section="analytics" onclick="switchAdminSection('analytics')">
+                            <i class="ri-bar-chart-2-line"></i> 数据分析
+                        </a>
+                        <a class="sidebar-link" data-section="settings" onclick="switchAdminSection('settings')">
+                            <i class="ri-settings-4-line"></i> 系统设置
+                        </a>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="sidebar-user">
+                            <div class="sidebar-user-avatar"><i class="ri-user-line"></i></div>
+                            <div>
+                                <div class="sidebar-user-name" id="sidebar-username">Admin User</div>
+                                <div class="sidebar-user-email" id="sidebar-email">admin@platform.ai</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 主内容区 -->
+                <main class="admin-main">
+                    <div class="admin-topbar">
+                        <h2>后台管理 - 知识库管理</h2>
+                        <div class="topbar-actions">
+                            <div class="topbar-search">
+                                <i class="ri-search-line"></i>
+                                <input type="text" placeholder="搜索知识库..." id="kb-search">
+                            </div>
+                            <button class="header-bell"><i class="ri-notification-3-line"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 统计卡片 -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">文档总数</span>
+                                <div class="stat-value" id="stat-total-docs">0</div>
+                                <span class="stat-change positive"><i class="ri-arrow-up-line"></i> +5%</span>
+                                <span class="stat-note">较上月新增</span>
+                            </div>
+                            <div class="stat-icon blue"><i class="ri-file-text-line"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">AI 处理中</span>
+                                <div class="stat-value" id="stat-processing">0</div>
+                                <span class="stat-badge orange">队列中</span>
+                                <span class="stat-note">平均处理时间: 45s / 份</span>
+                            </div>
+                            <div class="stat-icon orange"><i class="ri-refresh-line"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">已索引完成</span>
+                                <div class="stat-value" id="stat-indexed">0</div>
+                                <span class="stat-change positive"><i class="ri-arrow-up-line"></i> 99.1%</span>
+                                <span class="stat-note">所有索引均已同步到向量数据库</span>
+                            </div>
+                            <div class="stat-icon green"><i class="ri-check-double-line"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 知识库列表头部 -->
+                    <div class="kb-section-header">
+                        <div>
+                            <h3>知识库列表</h3>
+                            <p class="section-desc">管理您的专业领域知识和业务文档</p>
+                        </div>
+                        <button class="btn-upload" onclick="showUploadModal()">
+                            <i class="ri-upload-2-line"></i> 上传文档
+                        </button>
+                    </div>
+
+                    <!-- 知识库 Tab -->
+                    <div class="kb-tabs">
+                        <button class="kb-tab active">所有知识库</button>
+                        <button class="kb-tab">最近更新</button>
+                        <button class="kb-tab">草稿箱</button>
+                    </div>
+
+                    <!-- 知识库列表 -->
+                    <div class="kb-grid" id="kb-list">
+                        <!-- 动态填充 -->
+                    </div>
+
+                    <!-- 文件格式支持说明 -->
+                    <div class="file-support-info">
+                        <div class="file-support-left">
+                            <div class="file-support-icon"><i class="ri-information-line"></i></div>
+                            <div>
+                                <h4>文件格式支持</h4>
+                                <p>目前支持 .pdf, .docx 格式。单个文件限制 50MB。AI 自动进行语义分段和向量化索引。</p>
+                            </div>
+                        </div>
+                        <div class="file-support-tags">
+                            <span class="file-tag">PDF</span>
+                            <span class="file-tag">Word</span>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- ==================== 用户端对话 ==================== -->
+        <div id="tab-chat" class="tab-content">
+            <div class="chat-layout">
+                <!-- 左侧对话列表 -->
+                <aside class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <div class="chat-sidebar-logo">
+                            <div class="sidebar-logo-icon"><i class="ri-robot-2-line"></i></div>
+                            <span>AI Assistant</span>
+                        </div>
+                        <div class="chat-sidebar-nav">
+                            <a href="#">知识库</a>
+                            <a href="#">设置</a>
+                            <a href="#">帮助</a>
+                        </div>
+                        <div class="chat-sidebar-search">
+                            <i class="ri-search-line"></i>
+                            <input type="text" placeholder="搜索对话...">
+                        </div>
+                        <div class="chat-sidebar-avatar-area">
+                            <div class="header-avatar"><i class="ri-user-line"></i></div>
+                        </div>
+                    </div>
+
+                    <button class="btn-new-chat" onclick="createNewConversation()">
+                        <i class="ri-add-line"></i> 开启新对话
+                    </button>
+
+                    <div class="conv-section-label">历史记录</div>
+                    <div class="conv-list" id="conv-list">
+                        <!-- 动态填充 -->
+                    </div>
+
+                    <div class="chat-sidebar-footer">
+                        <div class="storage-info">
+                            <i class="ri-hard-drive-2-line"></i>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width:75%"></div>
+                            </div>
+                            <span>存储容量: 750MB / 1GB</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 右侧聊天区域 -->
+                <main class="chat-main">
+                    <div class="chat-topbar">
+                        <div class="chat-topbar-info">
+                            <h3 id="chat-title">用户对话界面</h3>
+                            <p id="chat-subtitle">正在与 v2.1 智能助手交谈</p>
+                        </div>
+                        <div class="chat-topbar-actions">
+                            <button><i class="ri-share-line"></i></button>
+                            <button><i class="ri-more-2-fill"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-welcome">
+                            <div class="welcome-icon"><i class="ri-robot-2-line"></i></div>
+                            <h3>欢迎使用 AI 智能客服</h3>
+                            <p>我可以帮您解答各类问题，请输入您的问题开始对话。</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <textarea id="chat-input" placeholder="在此输入您的查询，例如：'如何更新我的知识库？'" rows="1"
+                                onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMessage()}"></textarea>
+                            <div class="chat-input-actions">
+                                <div class="chat-input-tools">
+                                    <button title="附件" onclick="document.getElementById('chat-attach-file').click()"><i
+                                            class="ri-attachment-2"></i></button>
+                                    <input type="file" id="chat-attach-file" accept=".pdf,.docx,.doc"
+                                        style="display:none" onchange="handleChatAttachment(this)">
+                                    <button title="代码"><i class="ri-code-s-slash-line"></i></button>
+                                    <button title="表情"><i class="ri-emotion-happy-line"></i></button>
+                                </div>
+                                <button class="btn-send" id="btn-send" onclick="sendChatMessage()">
+                                    发送消息 <i class="ri-send-plane-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chat-disclaimer">AI 可能会产生误差。请核实关键信息。</div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 上传文档弹窗 ==================== -->
+    <div id="modal-upload" class="modal" style="display:none">
+        <div class="modal-overlay" onclick="closeUploadModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="ri-upload-2-line"></i> 上传文档到知识库</h3>
+                <button class="modal-close" onclick="closeUploadModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>选择知识库</label>
+                    <select id="upload-kb-select" class="form-select">
+                        <!-- 动态填充 -->
+                    </select>
+                </div>
+                <div class="upload-zone" id="upload-zone" ondrop="handleDrop(event)" ondragover="event.preventDefault()"
+                    ondragleave="event.target.classList.remove('dragover')">
+                    <i class="ri-upload-cloud-2-line"></i>
+                    <p>拖拽文件到此处或点击选择</p>
+                    <span>支持 PDF、Word 格式，单个文件最大 50MB</span>
+                    <input type="file" id="upload-file" accept=".pdf,.docx,.doc" onchange="handleFileSelect()"
+                        style="display:none">
+                    <button class="btn-choose-file"
+                        onclick="document.getElementById('upload-file').click()">选择文件</button>
+                </div>
+                <div id="upload-file-info" style="display:none" class="upload-file-info">
+                    <i class="ri-file-text-line"></i>
+                    <span id="upload-file-name"></span>
+                    <button onclick="clearUploadFile()"><i class="ri-close-line"></i></button>
+                </div>
+                <div id="upload-progress" style="display:none" class="upload-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="upload-progress-fill"></div>
+                    </div>
+                    <span id="upload-progress-text">上传中...</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeUploadModal()">取消</button>
+                <button class="btn-confirm" id="btn-upload-confirm" onclick="uploadDocument()">
+                    <i class="ri-upload-2-line"></i> 开始上传
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 创建知识库弹窗 ==================== -->
+    <div id="modal-create-kb" class="modal" style="display:none">
+        <div class="modal-overlay" onclick="closeCreateKbModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="ri-book-2-line"></i> 创建新知识库</h3>
+                <button class="modal-close" onclick="closeCreateKbModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>知识库名称</label>
+                    <input type="text" id="kb-name" class="form-input" placeholder="输入知识库名称">
+                </div>
+                <div class="form-group">
+                    <label>知识库描述</label>
+                    <textarea id="kb-desc" class="form-textarea" placeholder="输入知识库描述" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeCreateKbModal()">取消</button>
+                <button class="btn-confirm" onclick="createKnowledgeBase()">
+                    <i class="ri-add-line"></i> 创建
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/chat.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
