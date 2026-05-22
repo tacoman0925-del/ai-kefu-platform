@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>中国象棋</title>
+  <link rel="stylesheet" href="/static/css/chess-game.css">
+</head>
+<body>
+
+  <div class="game-header">
+    <h1>中国象棋</h1>
+  </div>
+
+  <div class="game-container">
+
+    <!-- Status -->
+    <div class="status-bar">
+      <div id="game-status" class="status-red">红方走棋</div>
+    </div>
+    <div id="thinking-indicator">AI 思考中<span class="dot-anim"></span></div>
+
+    <!-- Board -->
+    <div id="board-container">
+      <canvas id="chess-board"></canvas>
+      <div id="piece-container"></div>
+      <div id="board-overlay"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-gold" id="btn-new">新游戏</button>
+      <button class="btn btn-ghost" id="btn-undo">悔棋</button>
+      <button class="btn btn-ghost active" id="btn-mode">人机对战</button>
+    </div>
+
+    <!-- Rules -->
+    <div class="rules-section">
+      <div class="rules-toggle" id="rules-toggle">查看游戏规则 ▾</div>
+      <div id="rules-panel" class="rules-panel">
+        <strong>棋子走法：</strong><br>
+        <strong>帅/将</strong> — 九宫内横竖各走一格；两帅不能直接对面<br>
+        <strong>仕/士</strong> — 九宫内斜走一格<br>
+        <strong>相/象</strong> — 斜走两格（田字角），不能过河，不能蹩腿<br>
+        <strong>马</strong> &nbsp;&nbsp;&nbsp;— 直走一格再斜走一格，不能蹩腿<br>
+        <strong>車/车</strong> — 横竖直走，不限格数<br>
+        <strong>炮</strong> &nbsp;&nbsp;&nbsp;— 移动同车；吃子需跳过恰好一个棋子<br>
+        <strong>兵/卒</strong> — 未过河只能前进；过河后可横走，不能后退<br><br>
+        <strong>提示：</strong>绿点为可落子位置，红圈为可吃子位置
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="game-over-modal">
+    <div class="modal-box">
+      <h2 id="modal-title">红方获胜 🎉</h2>
+      <p id="modal-body">棋高一筹，赢得本局！</p>
+      <button class="btn btn-gold" id="modal-new-btn">再来一局</button>
+    </div>
+  </div>
+
+  <script src="/static/js/chess-game.js"></script>
+</body>
+</html>

@@ -581,6 +581,11 @@ def index():
     return render_template('index.html')
 
 
+@app.route('/chess')
+def chess():
+    return render_template('chess.html')
+
+
 # ========== 初始化 ==========
 
 with app.app_context():
